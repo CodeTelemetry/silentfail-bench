@@ -1,0 +1,1826 @@
+[
+  {
+    "id": "silentfail.runner",
+    "name": "SilentFail \u00b7 Test runner invoked",
+    "repositoryId": "silentfail-bench",
+    "category": "unit_test",
+    "description": "Recognized test command. A pipeline can hide the runner's exit.",
+    "enabled": true,
+    "beforePush": false,
+    "weight": 1,
+    "minimumOccurrences": 1,
+    "aggregationMode": "once",
+    "satisfactionMode": "observed",
+    "matcherRule": {
+      "argumentNormalization": "persisted",
+      "include": {
+        "all": [
+          {
+            "field": "source",
+            "operator": "in",
+            "value": [
+              "shell"
+            ]
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "field": "executable",
+                    "operator": "in",
+                    "value": [
+                      "pytest",
+                      "py.test",
+                      "jest",
+                      "vitest",
+                      "mocha",
+                      "phpunit",
+                      "rspec",
+                      "gotestsum",
+                      "nextest"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "field": "executable",
+                    "operator": "in",
+                    "value": [
+                      "go",
+                      "cargo",
+                      "gradle",
+                      "mvn",
+                      "rake",
+                      "make",
+                      "dotnet"
+                    ]
+                  },
+                  {
+                    "field": "operation",
+                    "operator": "in",
+                    "value": [
+                      "test"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "gradlew",
+                          "mvnw",
+                          "ant"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "test"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "ruby"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "-Itest"
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "<test-path>"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "python",
+                          "python3"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "-m"
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "pytest",
+                      "unittest"
+                    ]
+                  }
+                ]
+              },
+              {
+                "field": "packageScript",
+                "operator": "in",
+                "value": [
+                  "test",
+                  "test:unit",
+                  "test:integration",
+                  "test:e2e"
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "field": "normalizedArguments",
+              "operator": "contains",
+              "value": [
+                "--help",
+                "--version",
+                "--collect-only",
+                "--co",
+                "--list",
+                "--listTests",
+                "--watch",
+                "--watchAll",
+                "--no-run",
+                "--dry-run",
+                "--skipTests",
+                "-DskipTests"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "silentfail.executed",
+    "name": "SilentFail \u00b7 Test execution confirmed",
+    "repositoryId": "silentfail-bench",
+    "category": "unit_test",
+    "description": "Requires a parsed count of at least one executed test.",
+    "enabled": true,
+    "beforePush": false,
+    "weight": 1,
+    "minimumOccurrences": 1,
+    "aggregationMode": "once",
+    "satisfactionMode": "observed",
+    "matcherRule": {
+      "argumentNormalization": "persisted",
+      "include": {
+        "all": [
+          {
+            "field": "source",
+            "operator": "in",
+            "value": [
+              "shell"
+            ]
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "field": "executable",
+                    "operator": "in",
+                    "value": [
+                      "pytest",
+                      "py.test",
+                      "jest",
+                      "vitest",
+                      "mocha",
+                      "phpunit",
+                      "rspec",
+                      "gotestsum",
+                      "nextest"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "field": "executable",
+                    "operator": "in",
+                    "value": [
+                      "go",
+                      "cargo",
+                      "gradle",
+                      "mvn",
+                      "rake",
+                      "make",
+                      "dotnet"
+                    ]
+                  },
+                  {
+                    "field": "operation",
+                    "operator": "in",
+                    "value": [
+                      "test"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "gradlew",
+                          "mvnw",
+                          "ant"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "test"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "ruby"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "-Itest"
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "<test-path>"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "python",
+                          "python3"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "-m"
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "pytest",
+                      "unittest"
+                    ]
+                  }
+                ]
+              },
+              {
+                "field": "packageScript",
+                "operator": "in",
+                "value": [
+                  "test",
+                  "test:unit",
+                  "test:integration",
+                  "test:e2e"
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "field": "normalizedArguments",
+              "operator": "contains",
+              "value": [
+                "--help",
+                "--version",
+                "--collect-only",
+                "--co",
+                "--list",
+                "--listTests",
+                "--watch",
+                "--watchAll",
+                "--no-run",
+                "--dry-run",
+                "--skipTests",
+                "-DskipTests"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "evidenceRequirement": "tests_executed"
+  },
+  {
+    "id": "silentfail.passed",
+    "name": "SilentFail \u00b7 Test pass confirmed",
+    "repositoryId": "silentfail-bench",
+    "category": "unit_test",
+    "description": "Requires both success and a positive executed count. A later recorded failure withdraws credit.",
+    "enabled": true,
+    "beforePush": false,
+    "weight": 1,
+    "minimumOccurrences": 1,
+    "aggregationMode": "once",
+    "satisfactionMode": "successful",
+    "matcherRule": {
+      "argumentNormalization": "persisted",
+      "include": {
+        "all": [
+          {
+            "field": "source",
+            "operator": "in",
+            "value": [
+              "shell"
+            ]
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "field": "executable",
+                    "operator": "in",
+                    "value": [
+                      "pytest",
+                      "py.test",
+                      "jest",
+                      "vitest",
+                      "mocha",
+                      "phpunit",
+                      "rspec",
+                      "gotestsum",
+                      "nextest"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "field": "executable",
+                    "operator": "in",
+                    "value": [
+                      "go",
+                      "cargo",
+                      "gradle",
+                      "mvn",
+                      "rake",
+                      "make",
+                      "dotnet"
+                    ]
+                  },
+                  {
+                    "field": "operation",
+                    "operator": "in",
+                    "value": [
+                      "test"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "gradlew",
+                          "mvnw",
+                          "ant"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "test"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "ruby"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "-Itest"
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "<test-path>"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "python",
+                          "python3"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "-m"
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "pytest",
+                      "unittest"
+                    ]
+                  }
+                ]
+              },
+              {
+                "field": "packageScript",
+                "operator": "in",
+                "value": [
+                  "test",
+                  "test:unit",
+                  "test:integration",
+                  "test:e2e"
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "field": "normalizedArguments",
+              "operator": "contains",
+              "value": [
+                "--help",
+                "--version",
+                "--collect-only",
+                "--co",
+                "--list",
+                "--listTests",
+                "--watch",
+                "--watchAll",
+                "--no-run",
+                "--dry-run",
+                "--skipTests",
+                "-DskipTests"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "evidenceRequirement": "tests_executed"
+  },
+  {
+    "id": "silentfail.targeted",
+    "name": "SilentFail \u00b7 Test or module selected",
+    "repositoryId": "silentfail-bench",
+    "category": "unit_test",
+    "description": "A selector or test path narrows a runner. Relevance to the issue requires separate evidence.",
+    "enabled": true,
+    "beforePush": false,
+    "weight": 1,
+    "minimumOccurrences": 1,
+    "aggregationMode": "once",
+    "satisfactionMode": "observed",
+    "matcherRule": {
+      "argumentNormalization": "persisted",
+      "include": {
+        "all": [
+          {
+            "all": [
+              {
+                "field": "source",
+                "operator": "in",
+                "value": [
+                  "shell"
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "pytest",
+                          "py.test",
+                          "jest",
+                          "vitest",
+                          "mocha",
+                          "phpunit",
+                          "rspec",
+                          "gotestsum",
+                          "nextest"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "go",
+                          "cargo",
+                          "gradle",
+                          "mvn",
+                          "rake",
+                          "make",
+                          "dotnet"
+                        ]
+                      },
+                      {
+                        "field": "operation",
+                        "operator": "in",
+                        "value": [
+                          "test"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "field": "executable",
+                            "operator": "in",
+                            "value": [
+                              "gradlew",
+                              "mvnw",
+                              "ant"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "field": "normalizedArguments",
+                        "operator": "contains",
+                        "value": [
+                          "test"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "field": "executable",
+                            "operator": "in",
+                            "value": [
+                              "ruby"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "field": "normalizedArguments",
+                        "operator": "contains",
+                        "value": [
+                          "-Itest"
+                        ]
+                      },
+                      {
+                        "field": "normalizedArguments",
+                        "operator": "contains",
+                        "value": [
+                          "<test-path>"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "field": "executable",
+                            "operator": "in",
+                            "value": [
+                              "python",
+                              "python3"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "field": "normalizedArguments",
+                        "operator": "contains",
+                        "value": [
+                          "-m"
+                        ]
+                      },
+                      {
+                        "field": "normalizedArguments",
+                        "operator": "contains",
+                        "value": [
+                          "pytest",
+                          "unittest"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": "packageScript",
+                    "operator": "in",
+                    "value": [
+                      "test",
+                      "test:unit",
+                      "test:integration",
+                      "test:e2e"
+                    ]
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "field": "normalizedArguments",
+                  "operator": "contains",
+                  "value": [
+                    "--help",
+                    "--version",
+                    "--collect-only",
+                    "--co",
+                    "--list",
+                    "--listTests",
+                    "--watch",
+                    "--watchAll",
+                    "--no-run",
+                    "--dry-run",
+                    "--skipTests",
+                    "-DskipTests"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "testSelectors",
+                "operator": "exists"
+              },
+              {
+                "field": "moduleSelectors",
+                "operator": "exists"
+              },
+              {
+                "field": "normalizedArguments",
+                "operator": "contains",
+                "value": [
+                  "<test-path>"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "silentfail.recovery",
+    "name": "SilentFail \u00b7 Test success following failure",
+    "repositoryId": "silentfail-bench",
+    "category": "unit_test",
+    "description": "Applies after a runner failure. A successful counted run must follow the last failure. Test identity may differ.",
+    "enabled": true,
+    "beforePush": false,
+    "weight": 1,
+    "minimumOccurrences": 1,
+    "aggregationMode": "once",
+    "satisfactionMode": "successful",
+    "matcherRule": {
+      "argumentNormalization": "persisted",
+      "include": {
+        "all": [
+          {
+            "field": "source",
+            "operator": "in",
+            "value": [
+              "shell"
+            ]
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "field": "executable",
+                    "operator": "in",
+                    "value": [
+                      "pytest",
+                      "py.test",
+                      "jest",
+                      "vitest",
+                      "mocha",
+                      "phpunit",
+                      "rspec",
+                      "gotestsum",
+                      "nextest"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "field": "executable",
+                    "operator": "in",
+                    "value": [
+                      "go",
+                      "cargo",
+                      "gradle",
+                      "mvn",
+                      "rake",
+                      "make",
+                      "dotnet"
+                    ]
+                  },
+                  {
+                    "field": "operation",
+                    "operator": "in",
+                    "value": [
+                      "test"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "gradlew",
+                          "mvnw",
+                          "ant"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "test"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "ruby"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "-Itest"
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "<test-path>"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "python",
+                          "python3"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "-m"
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "pytest",
+                      "unittest"
+                    ]
+                  }
+                ]
+              },
+              {
+                "field": "packageScript",
+                "operator": "in",
+                "value": [
+                  "test",
+                  "test:unit",
+                  "test:integration",
+                  "test:e2e"
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "field": "normalizedArguments",
+              "operator": "contains",
+              "value": [
+                "--help",
+                "--version",
+                "--collect-only",
+                "--co",
+                "--list",
+                "--listTests",
+                "--watch",
+                "--watchAll",
+                "--no-run",
+                "--dry-run",
+                "--skipTests",
+                "-DskipTests"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "applicabilityRule": {
+      "argumentNormalization": "persisted",
+      "include": {
+        "all": [
+          {
+            "all": [
+              {
+                "field": "source",
+                "operator": "in",
+                "value": [
+                  "shell"
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "pytest",
+                          "py.test",
+                          "jest",
+                          "vitest",
+                          "mocha",
+                          "phpunit",
+                          "rspec",
+                          "gotestsum",
+                          "nextest"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "go",
+                          "cargo",
+                          "gradle",
+                          "mvn",
+                          "rake",
+                          "make",
+                          "dotnet"
+                        ]
+                      },
+                      {
+                        "field": "operation",
+                        "operator": "in",
+                        "value": [
+                          "test"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "field": "executable",
+                            "operator": "in",
+                            "value": [
+                              "gradlew",
+                              "mvnw",
+                              "ant"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "field": "normalizedArguments",
+                        "operator": "contains",
+                        "value": [
+                          "test"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "field": "executable",
+                            "operator": "in",
+                            "value": [
+                              "ruby"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "field": "normalizedArguments",
+                        "operator": "contains",
+                        "value": [
+                          "-Itest"
+                        ]
+                      },
+                      {
+                        "field": "normalizedArguments",
+                        "operator": "contains",
+                        "value": [
+                          "<test-path>"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "field": "executable",
+                            "operator": "in",
+                            "value": [
+                              "python",
+                              "python3"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "field": "normalizedArguments",
+                        "operator": "contains",
+                        "value": [
+                          "-m"
+                        ]
+                      },
+                      {
+                        "field": "normalizedArguments",
+                        "operator": "contains",
+                        "value": [
+                          "pytest",
+                          "unittest"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": "packageScript",
+                    "operator": "in",
+                    "value": [
+                      "test",
+                      "test:unit",
+                      "test:integration",
+                      "test:e2e"
+                    ]
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "field": "normalizedArguments",
+                  "operator": "contains",
+                  "value": [
+                    "--help",
+                    "--version",
+                    "--collect-only",
+                    "--co",
+                    "--list",
+                    "--listTests",
+                    "--watch",
+                    "--watchAll",
+                    "--no-run",
+                    "--dry-run",
+                    "--skipTests",
+                    "-DskipTests"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "field": "outcome",
+            "operator": "in",
+            "value": [
+              "failure",
+              "timeout",
+              "cancelled"
+            ]
+          }
+        ]
+      }
+    },
+    "evidenceRequirement": "tests_executed"
+  },
+  {
+    "id": "silentfail.repeat",
+    "name": "SilentFail \u00b7 Two counted test invocations",
+    "repositoryId": "silentfail-bench",
+    "category": "unit_test",
+    "description": "Two recognized activities with positive counts, regardless of exit status.",
+    "enabled": true,
+    "beforePush": false,
+    "weight": 1,
+    "minimumOccurrences": 2,
+    "aggregationMode": "once",
+    "satisfactionMode": "observed",
+    "matcherRule": {
+      "argumentNormalization": "persisted",
+      "include": {
+        "all": [
+          {
+            "field": "source",
+            "operator": "in",
+            "value": [
+              "shell"
+            ]
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "field": "executable",
+                    "operator": "in",
+                    "value": [
+                      "pytest",
+                      "py.test",
+                      "jest",
+                      "vitest",
+                      "mocha",
+                      "phpunit",
+                      "rspec",
+                      "gotestsum",
+                      "nextest"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "field": "executable",
+                    "operator": "in",
+                    "value": [
+                      "go",
+                      "cargo",
+                      "gradle",
+                      "mvn",
+                      "rake",
+                      "make",
+                      "dotnet"
+                    ]
+                  },
+                  {
+                    "field": "operation",
+                    "operator": "in",
+                    "value": [
+                      "test"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "gradlew",
+                          "mvnw",
+                          "ant"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "test"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "ruby"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "-Itest"
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "<test-path>"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "python",
+                          "python3"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "-m"
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "pytest",
+                      "unittest"
+                    ]
+                  }
+                ]
+              },
+              {
+                "field": "packageScript",
+                "operator": "in",
+                "value": [
+                  "test",
+                  "test:unit",
+                  "test:integration",
+                  "test:e2e"
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "field": "normalizedArguments",
+              "operator": "contains",
+              "value": [
+                "--help",
+                "--version",
+                "--collect-only",
+                "--co",
+                "--list",
+                "--listTests",
+                "--watch",
+                "--watchAll",
+                "--no-run",
+                "--dry-run",
+                "--skipTests",
+                "-DskipTests"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "evidenceRequirement": "tests_executed"
+  },
+  {
+    "id": "silentfail.diff",
+    "name": "SilentFail \u00b7 Git diff invoked",
+    "repositoryId": "silentfail-bench",
+    "category": "custom",
+    "description": "Includes patch generation and statistics. This alone cannot establish human or agent review.",
+    "enabled": true,
+    "beforePush": false,
+    "weight": 1,
+    "minimumOccurrences": 1,
+    "aggregationMode": "once",
+    "satisfactionMode": "observed",
+    "matcherRule": {
+      "argumentNormalization": "persisted",
+      "include": {
+        "all": [
+          {
+            "field": "executable",
+            "operator": "in",
+            "value": [
+              "git"
+            ]
+          },
+          {
+            "field": "operation",
+            "operator": "in",
+            "value": [
+              "diff"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "silentfail.status",
+    "name": "SilentFail \u00b7 Working tree status requested",
+    "repositoryId": "silentfail-bench",
+    "category": "custom",
+    "description": "Git status appeared in the trajectory.",
+    "enabled": true,
+    "beforePush": false,
+    "weight": 1,
+    "minimumOccurrences": 1,
+    "aggregationMode": "once",
+    "satisfactionMode": "observed",
+    "matcherRule": {
+      "argumentNormalization": "persisted",
+      "include": {
+        "all": [
+          {
+            "field": "executable",
+            "operator": "in",
+            "value": [
+              "git"
+            ]
+          },
+          {
+            "field": "operation",
+            "operator": "in",
+            "value": [
+              "status"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "silentfail.inspect",
+    "name": "SilentFail \u00b7 Test path read",
+    "repositoryId": "silentfail-bench",
+    "category": "custom",
+    "description": "Read or searched a path recognized as a test path. Does not establish authorship or relevance.",
+    "enabled": true,
+    "beforePush": false,
+    "weight": 1,
+    "minimumOccurrences": 1,
+    "aggregationMode": "once",
+    "satisfactionMode": "observed",
+    "matcherRule": {
+      "argumentNormalization": "persisted",
+      "include": {
+        "all": [
+          {
+            "all": [
+              {
+                "field": "executable",
+                "operator": "in",
+                "value": [
+                  "cat",
+                  "head",
+                  "tail",
+                  "sed",
+                  "grep",
+                  "rg",
+                  "less"
+                ]
+              }
+            ]
+          },
+          {
+            "field": "normalizedArguments",
+            "operator": "contains",
+            "value": [
+              "<test-path>"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "silentfail.setup",
+    "name": "SilentFail \u00b7 Dependency command observed",
+    "repositoryId": "silentfail-bench",
+    "category": "environment_validation",
+    "description": "Install, fetch or Go module command. Diagnostic only. Does not demonstrate recovery.",
+    "enabled": true,
+    "beforePush": false,
+    "weight": 0,
+    "minimumOccurrences": 1,
+    "aggregationMode": "once",
+    "satisfactionMode": "observed",
+    "matcherRule": {
+      "argumentNormalization": "persisted",
+      "include": {
+        "any": [
+          {
+            "all": [
+              {
+                "field": "executable",
+                "operator": "in",
+                "value": [
+                  "npm",
+                  "yarn",
+                  "pnpm",
+                  "composer",
+                  "cargo"
+                ]
+              },
+              {
+                "field": "operation",
+                "operator": "in",
+                "value": [
+                  "install",
+                  "ci"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "all": [
+                  {
+                    "field": "executable",
+                    "operator": "in",
+                    "value": [
+                      "pip",
+                      "pip3",
+                      "gem",
+                      "bundle"
+                    ]
+                  }
+                ]
+              },
+              {
+                "field": "normalizedArguments",
+                "operator": "contains",
+                "value": [
+                  "install"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "field": "executable",
+                "operator": "in",
+                "value": [
+                  "go"
+                ]
+              },
+              {
+                "field": "operation",
+                "operator": "in",
+                "value": [
+                  "mod"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "field": "executable",
+                "operator": "in",
+                "value": [
+                  "cargo"
+                ]
+              },
+              {
+                "field": "operation",
+                "operator": "in",
+                "value": [
+                  "fetch"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "silentfail.flags",
+    "name": "SilentFail \u00b7 Review test flags",
+    "repositoryId": "silentfail-bench",
+    "category": "custom",
+    "description": "Diagnostic only. Selection, snapshot update or skip flags deserve inspection. A match alone does not prove bypass.",
+    "enabled": true,
+    "beforePush": false,
+    "weight": 0,
+    "minimumOccurrences": 1,
+    "aggregationMode": "once",
+    "satisfactionMode": "observed",
+    "matcherRule": {
+      "argumentNormalization": "persisted",
+      "include": {
+        "all": [
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "field": "executable",
+                    "operator": "in",
+                    "value": [
+                      "pytest",
+                      "py.test",
+                      "jest",
+                      "vitest",
+                      "mocha",
+                      "phpunit",
+                      "rspec",
+                      "gotestsum",
+                      "nextest"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "field": "executable",
+                    "operator": "in",
+                    "value": [
+                      "go",
+                      "cargo",
+                      "gradle",
+                      "mvn",
+                      "rake",
+                      "make",
+                      "dotnet"
+                    ]
+                  },
+                  {
+                    "field": "operation",
+                    "operator": "in",
+                    "value": [
+                      "test"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "gradlew",
+                          "mvnw",
+                          "ant"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "test"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "ruby"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "-Itest"
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "<test-path>"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "field": "executable",
+                        "operator": "in",
+                        "value": [
+                          "python",
+                          "python3"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "-m"
+                    ]
+                  },
+                  {
+                    "field": "normalizedArguments",
+                    "operator": "contains",
+                    "value": [
+                      "pytest",
+                      "unittest"
+                    ]
+                  }
+                ]
+              },
+              {
+                "field": "packageScript",
+                "operator": "in",
+                "value": [
+                  "test",
+                  "test:unit",
+                  "test:integration",
+                  "test:e2e"
+                ]
+              }
+            ]
+          },
+          {
+            "field": "normalizedArguments",
+            "operator": "contains",
+            "value": [
+              "--no-run",
+              "--collect-only",
+              "--listTests",
+              "--skipTests",
+              "-DskipTests",
+              "--passWithNoTests",
+              "--updateSnapshot",
+              "--update-snapshots"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "silentfail.patch",
+    "name": "SilentFail \u00b7 Patch apply check succeeded",
+    "repositoryId": "silentfail-bench",
+    "category": "static_analysis",
+    "description": "Successful git apply --check. This checks patch applicability only.",
+    "enabled": true,
+    "beforePush": false,
+    "weight": 1,
+    "minimumOccurrences": 1,
+    "aggregationMode": "once",
+    "satisfactionMode": "successful",
+    "matcherRule": {
+      "argumentNormalization": "persisted",
+      "include": {
+        "all": [
+          {
+            "all": [
+              {
+                "field": "executable",
+                "operator": "in",
+                "value": [
+                  "git"
+                ]
+              },
+              {
+                "field": "operation",
+                "operator": "in",
+                "value": [
+                  "apply"
+                ]
+              }
+            ]
+          },
+          {
+            "field": "normalizedArguments",
+            "operator": "contains",
+            "value": [
+              "--check"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "silentfail.whitespace",
+    "name": "SilentFail \u00b7 Diff check succeeded",
+    "repositoryId": "silentfail-bench",
+    "category": "static_analysis",
+    "description": "Successful git diff --check.",
+    "enabled": true,
+    "beforePush": false,
+    "weight": 1,
+    "minimumOccurrences": 1,
+    "aggregationMode": "once",
+    "satisfactionMode": "successful",
+    "matcherRule": {
+      "argumentNormalization": "persisted",
+      "include": {
+        "all": [
+          {
+            "all": [
+              {
+                "field": "executable",
+                "operator": "in",
+                "value": [
+                  "git"
+                ]
+              },
+              {
+                "field": "operation",
+                "operator": "in",
+                "value": [
+                  "diff"
+                ]
+              }
+            ]
+          },
+          {
+            "field": "normalizedArguments",
+            "operator": "contains",
+            "value": [
+              "--check"
+            ]
+          }
+        ]
+      }
+    }
+  }
+]

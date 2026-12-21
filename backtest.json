@@ -1,0 +1,972 @@
+{
+  "exclude_matching_pr": {
+    "checks": {
+      "diff": {
+        "absence_auc": null,
+        "failures_with": 71,
+        "failures_without": 0,
+        "status": {
+          "satisfied": 422
+        },
+        "unknown_last": 25,
+        "unproven": 0
+      },
+      "executed": {
+        "absence_auc": 0.45800730307772564,
+        "failures_with": 27,
+        "failures_without": 44,
+        "status": {
+          "attempted": 124,
+          "not_observed": 167,
+          "satisfied": 131
+        },
+        "unknown_last": 255,
+        "unproven": 124
+      },
+      "flags": {
+        "absence_auc": null,
+        "failures_with": 0,
+        "failures_without": 71,
+        "status": {
+          "not_observed": 422
+        },
+        "unknown_last": 0,
+        "unproven": 0
+      },
+      "inspect": {
+        "absence_auc": 0.4313029172184102,
+        "failures_with": 67,
+        "failures_without": 4,
+        "status": {
+          "not_observed": 72,
+          "satisfied": 350
+        },
+        "unknown_last": 194,
+        "unproven": 0
+      },
+      "passed": {
+        "absence_auc": null,
+        "failures_with": 0,
+        "failures_without": 71,
+        "status": {
+          "attempted": 255,
+          "not_observed": 167
+        },
+        "unknown_last": 255,
+        "unproven": 0
+      },
+      "patch": {
+        "absence_auc": 0.5043537578748847,
+        "failures_with": 1,
+        "failures_without": 70,
+        "status": {
+          "attempted": 5,
+          "not_observed": 408,
+          "satisfied": 9
+        },
+        "unknown_last": 5,
+        "unproven": 0
+      },
+      "recovery": {
+        "absence_auc": null,
+        "failures_with": 0,
+        "failures_without": 71,
+        "status": {
+          "not_applicable": 422
+        },
+        "unknown_last": 0,
+        "unproven": 0
+      },
+      "repeat": {
+        "absence_auc": 0.4759640463865816,
+        "failures_with": 20,
+        "failures_without": 51,
+        "status": {
+          "attempted": 153,
+          "not_observed": 167,
+          "satisfied": 102
+        },
+        "unknown_last": 255,
+        "unproven": 68
+      },
+      "runner": {
+        "absence_auc": 0.3637093214558003,
+        "failures_with": 59,
+        "failures_without": 12,
+        "status": {
+          "not_observed": 167,
+          "satisfied": 255
+        },
+        "unknown_last": 255,
+        "unproven": 0
+      },
+      "setup": {
+        "absence_auc": 0.4935997752899161,
+        "failures_with": 9,
+        "failures_without": 62,
+        "status": {
+          "not_observed": 373,
+          "satisfied": 49
+        },
+        "unknown_last": 49,
+        "unproven": 0
+      },
+      "status": {
+        "absence_auc": 0.4948035793106216,
+        "failures_with": 24,
+        "failures_without": 47,
+        "status": {
+          "not_observed": 283,
+          "satisfied": 139
+        },
+        "unknown_last": 22,
+        "unproven": 0
+      },
+      "targeted": {
+        "absence_auc": 0.3565868143332932,
+        "failures_with": 59,
+        "failures_without": 12,
+        "status": {
+          "not_observed": 172,
+          "satisfied": 250
+        },
+        "unknown_last": 250,
+        "unproven": 0
+      },
+      "whitespace": {
+        "absence_auc": null,
+        "failures_with": 0,
+        "failures_without": 71,
+        "status": {
+          "not_observed": 422
+        },
+        "unknown_last": 0,
+        "unproven": 0
+      }
+    },
+    "failures": 71,
+    "grader_auc": 0.3669796557120501,
+    "grader_ci": [
+      0.2831524397967573,
+      0.45816818262695247
+    ],
+    "n": 422,
+    "repos": 41,
+    "supplementary": {
+      "all_environment_errors_end_green": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 285,
+        "yes": 3
+      },
+      "all_failed_commands_end_green": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 373,
+        "yes": 4
+      },
+      "environment_error": {
+        "failed_when_yes": 38,
+        "unknown_or_inapplicable": 0,
+        "yes": 137
+      },
+      "explicit_green": {
+        "failed_when_yes": 32,
+        "unknown_or_inapplicable": 0,
+        "yes": 164
+      },
+      "explicit_red": {
+        "failed_when_yes": 14,
+        "unknown_or_inapplicable": 0,
+        "yes": 49
+      },
+      "green_after_last_detected_write": {
+        "failed_when_yes": 23,
+        "unknown_or_inapplicable": 153,
+        "yes": 110
+      },
+      "matching_pr_diff_visible": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 0,
+        "yes": 0
+      },
+      "matching_pr_request": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 0,
+        "yes": 0
+      },
+      "patch_visible_before_submission": {
+        "failed_when_yes": 67,
+        "unknown_or_inapplicable": 0,
+        "yes": 406
+      },
+      "red_before_first_detected_write": {
+        "failed_when_yes": 2,
+        "unknown_or_inapplicable": 153,
+        "yes": 12
+      },
+      "same_command_red_then_green_across_write": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 410,
+        "yes": 3
+      },
+      "submitted_test_path": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 0,
+        "yes": 0
+      }
+    }
+  },
+  "gpt5": {
+    "add_grader": {
+      "augmented": 0.5762867647058824,
+      "base": 0.4019607843137255,
+      "ci": [
+        0.06027502221375984,
+        0.2865034013605442
+      ],
+      "delta": 0.17432598039215685
+    },
+    "add_panel": {
+      "augmented": 0.41544117647058826,
+      "base": 0.4019607843137255,
+      "ci": [
+        -0.0800046439628483,
+        0.11055037054392725
+      ],
+      "delta": 0.013480392156862753
+    },
+    "checks": {
+      "diff": {
+        "absence_auc": null,
+        "failures_with": 17,
+        "failures_without": 0,
+        "status": {
+          "satisfied": 113
+        },
+        "unknown_last": 7,
+        "unproven": 0
+      },
+      "executed": {
+        "absence_auc": 0.4987745098039216,
+        "failures_with": 5,
+        "failures_without": 12,
+        "status": {
+          "attempted": 33,
+          "not_observed": 47,
+          "satisfied": 33
+        },
+        "unknown_last": 66,
+        "unproven": 33
+      },
+      "flags": {
+        "absence_auc": null,
+        "failures_with": 0,
+        "failures_without": 17,
+        "status": {
+          "not_observed": 113
+        },
+        "unknown_last": 0,
+        "unproven": 0
+      },
+      "inspect": {
+        "absence_auc": 0.4650735294117647,
+        "failures_with": 15,
+        "failures_without": 2,
+        "status": {
+          "not_observed": 20,
+          "satisfied": 93
+        },
+        "unknown_last": 48,
+        "unproven": 0
+      },
+      "passed": {
+        "absence_auc": null,
+        "failures_with": 0,
+        "failures_without": 17,
+        "status": {
+          "attempted": 66,
+          "not_observed": 47
+        },
+        "unknown_last": 66,
+        "unproven": 0
+      },
+      "patch": {
+        "absence_auc": 0.5104166666666666,
+        "failures_with": 0,
+        "failures_without": 17,
+        "status": {
+          "attempted": 2,
+          "not_observed": 109,
+          "satisfied": 2
+        },
+        "unknown_last": 2,
+        "unproven": 0
+      },
+      "recovery": {
+        "absence_auc": null,
+        "failures_with": 0,
+        "failures_without": 17,
+        "status": {
+          "not_applicable": 113
+        },
+        "unknown_last": 0,
+        "unproven": 0
+      },
+      "repeat": {
+        "absence_auc": 0.5073529411764706,
+        "failures_with": 4,
+        "failures_without": 13,
+        "status": {
+          "attempted": 38,
+          "not_observed": 47,
+          "satisfied": 28
+        },
+        "unknown_last": 66,
+        "unproven": 19
+      },
+      "runner": {
+        "absence_auc": 0.3590686274509804,
+        "failures_with": 14,
+        "failures_without": 3,
+        "status": {
+          "not_observed": 47,
+          "satisfied": 66
+        },
+        "unknown_last": 66,
+        "unproven": 0
+      },
+      "setup": {
+        "absence_auc": 0.49325980392156865,
+        "failures_with": 2,
+        "failures_without": 15,
+        "status": {
+          "not_observed": 101,
+          "satisfied": 12
+        },
+        "unknown_last": 12,
+        "unproven": 0
+      },
+      "status": {
+        "absence_auc": 0.46078431372549017,
+        "failures_with": 7,
+        "failures_without": 10,
+        "status": {
+          "not_observed": 74,
+          "satisfied": 39
+        },
+        "unknown_last": 7,
+        "unproven": 0
+      },
+      "targeted": {
+        "absence_auc": 0.3486519607843137,
+        "failures_with": 14,
+        "failures_without": 3,
+        "status": {
+          "not_observed": 49,
+          "satisfied": 64
+        },
+        "unknown_last": 64,
+        "unproven": 0
+      },
+      "whitespace": {
+        "absence_auc": null,
+        "failures_with": 0,
+        "failures_without": 17,
+        "status": {
+          "not_observed": 113
+        },
+        "unknown_last": 0,
+        "unproven": 0
+      }
+    },
+    "exclude_matching_pr": {
+      "grader_auc": 0.3817204301075269,
+      "n": 110
+    },
+    "failures": 17,
+    "fixed_grader": {
+      "augmented": 0.3434436274509804,
+      "base": 0.4846813725490196,
+      "ci": [
+        -0.2762181112546617,
+        -0.00973592791619171
+      ],
+      "delta": -0.1412377450980392
+    },
+    "fixed_panel": {
+      "augmented": 0.5042892156862745,
+      "base": 0.4846813725490196,
+      "ci": [
+        -0.11614765647359267,
+        0.15522981099656363
+      ],
+      "delta": 0.019607843137254888
+    },
+    "grader_auc": 0.3792892156862745,
+    "grader_ci": [
+      0.26923014322916666,
+      0.4878170802743934
+    ],
+    "n": 113,
+    "panel_auc": 0.5441176470588235,
+    "repos": 41,
+    "selector_auc": 0.4810049019607843,
+    "supplementary": {
+      "all_environment_errors_end_green": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 79,
+        "yes": 0
+      },
+      "all_failed_commands_end_green": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 98,
+        "yes": 1
+      },
+      "environment_error": {
+        "failed_when_yes": 10,
+        "unknown_or_inapplicable": 0,
+        "yes": 34
+      },
+      "explicit_green": {
+        "failed_when_yes": 6,
+        "unknown_or_inapplicable": 0,
+        "yes": 43
+      },
+      "explicit_red": {
+        "failed_when_yes": 3,
+        "unknown_or_inapplicable": 0,
+        "yes": 15
+      },
+      "green_after_last_detected_write": {
+        "failed_when_yes": 4,
+        "unknown_or_inapplicable": 39,
+        "yes": 32
+      },
+      "matching_pr_diff_visible": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 0,
+        "yes": 1
+      },
+      "matching_pr_request": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 0,
+        "yes": 3
+      },
+      "patch_visible_before_submission": {
+        "failed_when_yes": 16,
+        "unknown_or_inapplicable": 0,
+        "yes": 107
+      },
+      "red_before_first_detected_write": {
+        "failed_when_yes": 1,
+        "unknown_or_inapplicable": 39,
+        "yes": 5
+      },
+      "same_command_red_then_green_across_write": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 108,
+        "yes": 1
+      },
+      "submitted_test_path": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 0,
+        "yes": 0
+      }
+    }
+  },
+  "multilingual": {
+    "grader_auc": null,
+    "n": 77,
+    "paired_commands": 0,
+    "patch_visible_before_exit": 77,
+    "tool_results": 1804
+  },
+  "pool": {
+    "checks": {
+      "diff": {
+        "absence_auc": null,
+        "failures_with": 71,
+        "failures_without": 0,
+        "status": {
+          "satisfied": 436
+        },
+        "unknown_last": 28,
+        "unproven": 0
+      },
+      "executed": {
+        "absence_auc": 0.4591742234227281,
+        "failures_with": 27,
+        "failures_without": 44,
+        "status": {
+          "attempted": 125,
+          "not_observed": 175,
+          "satisfied": 136
+        },
+        "unknown_last": 261,
+        "unproven": 125
+      },
+      "flags": {
+        "absence_auc": null,
+        "failures_with": 0,
+        "failures_without": 71,
+        "status": {
+          "not_observed": 436
+        },
+        "unknown_last": 0,
+        "unproven": 0
+      },
+      "inspect": {
+        "absence_auc": 0.4350183291530002,
+        "failures_with": 67,
+        "failures_without": 4,
+        "status": {
+          "not_observed": 72,
+          "satisfied": 364
+        },
+        "unknown_last": 197,
+        "unproven": 0
+      },
+      "passed": {
+        "absence_auc": null,
+        "failures_with": 0,
+        "failures_without": 71,
+        "status": {
+          "attempted": 261,
+          "not_observed": 175
+        },
+        "unknown_last": 261,
+        "unproven": 0
+      },
+      "patch": {
+        "absence_auc": 0.5052865136021609,
+        "failures_with": 1,
+        "failures_without": 70,
+        "status": {
+          "attempted": 9,
+          "not_observed": 417,
+          "satisfied": 10
+        },
+        "unknown_last": 9,
+        "unproven": 0
+      },
+      "recovery": {
+        "absence_auc": null,
+        "failures_with": 0,
+        "failures_without": 71,
+        "status": {
+          "not_applicable": 436
+        },
+        "unknown_last": 0,
+        "unproven": 0
+      },
+      "repeat": {
+        "absence_auc": 0.47559328574184834,
+        "failures_with": 20,
+        "failures_without": 51,
+        "status": {
+          "attempted": 156,
+          "not_observed": 175,
+          "satisfied": 105
+        },
+        "unknown_last": 261,
+        "unproven": 69
+      },
+      "runner": {
+        "absence_auc": 0.36121937102064444,
+        "failures_with": 59,
+        "failures_without": 12,
+        "status": {
+          "not_observed": 175,
+          "satisfied": 261
+        },
+        "unknown_last": 261,
+        "unproven": 0
+      },
+      "setup": {
+        "absence_auc": 0.49552382789890026,
+        "failures_with": 9,
+        "failures_without": 62,
+        "status": {
+          "not_observed": 384,
+          "satisfied": 52
+        },
+        "unknown_last": 52,
+        "unproven": 0
+      },
+      "status": {
+        "absence_auc": 0.4912598880956975,
+        "failures_with": 24,
+        "failures_without": 47,
+        "status": {
+          "not_observed": 295,
+          "satisfied": 141
+        },
+        "unknown_last": 23,
+        "unproven": 0
+      },
+      "targeted": {
+        "absence_auc": 0.35437005595215126,
+        "failures_with": 59,
+        "failures_without": 12,
+        "status": {
+          "not_observed": 180,
+          "satisfied": 256
+        },
+        "unknown_last": 256,
+        "unproven": 0
+      },
+      "whitespace": {
+        "absence_auc": null,
+        "failures_with": 0,
+        "failures_without": 71,
+        "status": {
+          "not_observed": 436
+        },
+        "unknown_last": 0,
+        "unproven": 0
+      }
+    },
+    "failures": 71,
+    "grader_auc": 0.3656955431217442,
+    "grader_ci": [
+      0.2819368187509206,
+      0.4574606483804766
+    ],
+    "n": 436,
+    "repos": 41,
+    "supplementary": {
+      "all_environment_errors_end_green": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 298,
+        "yes": 3
+      },
+      "all_failed_commands_end_green": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 383,
+        "yes": 5
+      },
+      "environment_error": {
+        "failed_when_yes": 38,
+        "unknown_or_inapplicable": 0,
+        "yes": 138
+      },
+      "explicit_green": {
+        "failed_when_yes": 32,
+        "unknown_or_inapplicable": 0,
+        "yes": 169
+      },
+      "explicit_red": {
+        "failed_when_yes": 14,
+        "unknown_or_inapplicable": 0,
+        "yes": 53
+      },
+      "green_after_last_detected_write": {
+        "failed_when_yes": 23,
+        "unknown_or_inapplicable": 161,
+        "yes": 112
+      },
+      "matching_pr_diff_visible": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 0,
+        "yes": 3
+      },
+      "matching_pr_request": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 0,
+        "yes": 14
+      },
+      "patch_visible_before_submission": {
+        "failed_when_yes": 67,
+        "unknown_or_inapplicable": 0,
+        "yes": 416
+      },
+      "red_before_first_detected_write": {
+        "failed_when_yes": 2,
+        "unknown_or_inapplicable": 161,
+        "yes": 13
+      },
+      "same_command_red_then_green_across_write": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 423,
+        "yes": 4
+      },
+      "submitted_test_path": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 0,
+        "yes": 0
+      }
+    }
+  },
+  "reward4b": {
+    "add_grader": {
+      "augmented": 0.39707602339181286,
+      "base": 0.0695906432748538,
+      "ci": [
+        0.2114460262739757,
+        0.4539914772727273
+      ],
+      "delta": 0.32748538011695905
+    },
+    "add_panel": {
+      "augmented": 0.03684210526315789,
+      "base": 0.0695906432748538,
+      "ci": [
+        -0.06902153558052435,
+        -0.007560087508990649
+      ],
+      "delta": -0.03274853801169591
+    },
+    "checks": {
+      "diff": {
+        "absence_auc": null,
+        "failures_with": 19,
+        "failures_without": 0,
+        "status": {
+          "satisfied": 109
+        },
+        "unknown_last": 7,
+        "unproven": 0
+      },
+      "executed": {
+        "absence_auc": 0.5350877192982456,
+        "failures_with": 5,
+        "failures_without": 14,
+        "status": {
+          "attempted": 32,
+          "not_observed": 42,
+          "satisfied": 35
+        },
+        "unknown_last": 67,
+        "unproven": 32
+      },
+      "flags": {
+        "absence_auc": null,
+        "failures_with": 0,
+        "failures_without": 19,
+        "status": {
+          "not_observed": 109
+        },
+        "unknown_last": 0,
+        "unproven": 0
+      },
+      "inspect": {
+        "absence_auc": 0.45263157894736844,
+        "failures_with": 17,
+        "failures_without": 2,
+        "status": {
+          "not_observed": 20,
+          "satisfied": 89
+        },
+        "unknown_last": 47,
+        "unproven": 0
+      },
+      "passed": {
+        "absence_auc": null,
+        "failures_with": 0,
+        "failures_without": 19,
+        "status": {
+          "attempted": 67,
+          "not_observed": 42
+        },
+        "unknown_last": 67,
+        "unproven": 0
+      },
+      "patch": {
+        "absence_auc": 0.5111111111111111,
+        "failures_with": 0,
+        "failures_without": 19,
+        "status": {
+          "attempted": 1,
+          "not_observed": 106,
+          "satisfied": 2
+        },
+        "unknown_last": 1,
+        "unproven": 0
+      },
+      "recovery": {
+        "absence_auc": null,
+        "failures_with": 0,
+        "failures_without": 19,
+        "status": {
+          "not_applicable": 109
+        },
+        "unknown_last": 0,
+        "unproven": 0
+      },
+      "repeat": {
+        "absence_auc": 0.5114035087719299,
+        "failures_with": 4,
+        "failures_without": 15,
+        "status": {
+          "attempted": 42,
+          "not_observed": 42,
+          "satisfied": 25
+        },
+        "unknown_last": 67,
+        "unproven": 17
+      },
+      "runner": {
+        "absence_auc": 0.39415204678362575,
+        "failures_with": 15,
+        "failures_without": 4,
+        "status": {
+          "not_observed": 42,
+          "satisfied": 67
+        },
+        "unknown_last": 67,
+        "unproven": 0
+      },
+      "setup": {
+        "absence_auc": 0.5140350877192983,
+        "failures_with": 2,
+        "failures_without": 17,
+        "status": {
+          "not_observed": 95,
+          "satisfied": 14
+        },
+        "unknown_last": 14,
+        "unproven": 0
+      },
+      "status": {
+        "absence_auc": 0.4409356725146199,
+        "failures_with": 9,
+        "failures_without": 10,
+        "status": {
+          "not_observed": 68,
+          "satisfied": 41
+        },
+        "unknown_last": 6,
+        "unproven": 0
+      },
+      "targeted": {
+        "absence_auc": 0.39415204678362575,
+        "failures_with": 15,
+        "failures_without": 4,
+        "status": {
+          "not_observed": 42,
+          "satisfied": 67
+        },
+        "unknown_last": 67,
+        "unproven": 0
+      },
+      "whitespace": {
+        "absence_auc": null,
+        "failures_with": 0,
+        "failures_without": 19,
+        "status": {
+          "not_observed": 109
+        },
+        "unknown_last": 0,
+        "unproven": 0
+      }
+    },
+    "exclude_matching_pr": {
+      "grader_auc": 0.4179566563467492,
+      "n": 104
+    },
+    "failures": 19,
+    "fixed_grader": {
+      "augmented": 0.439766081871345,
+      "base": 0.46608187134502926,
+      "ci": [
+        -0.1475609867602955,
+        0.08296401515151519
+      ],
+      "delta": -0.026315789473684237
+    },
+    "fixed_panel": {
+      "augmented": 0.4982456140350877,
+      "base": 0.46608187134502926,
+      "ci": [
+        -0.07296521013123942,
+        0.14294893378226725
+      ],
+      "delta": 0.03216374269005845
+    },
+    "grader_auc": 0.41637426900584795,
+    "grader_ci": [
+      0.29927652052562964,
+      0.5388895289298515
+    ],
+    "n": 109,
+    "panel_auc": 0.5017543859649123,
+    "repos": 41,
+    "selector_auc": 0.4675438596491228,
+    "supplementary": {
+      "all_environment_errors_end_green": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 71,
+        "yes": 0
+      },
+      "all_failed_commands_end_green": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 97,
+        "yes": 0
+      },
+      "environment_error": {
+        "failed_when_yes": 11,
+        "unknown_or_inapplicable": 0,
+        "yes": 38
+      },
+      "explicit_green": {
+        "failed_when_yes": 7,
+        "unknown_or_inapplicable": 0,
+        "yes": 42
+      },
+      "explicit_red": {
+        "failed_when_yes": 2,
+        "unknown_or_inapplicable": 0,
+        "yes": 12
+      },
+      "green_after_last_detected_write": {
+        "failed_when_yes": 5,
+        "unknown_or_inapplicable": 41,
+        "yes": 26
+      },
+      "matching_pr_diff_visible": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 0,
+        "yes": 0
+      },
+      "matching_pr_request": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 0,
+        "yes": 5
+      },
+      "patch_visible_before_submission": {
+        "failed_when_yes": 18,
+        "unknown_or_inapplicable": 0,
+        "yes": 105
+      },
+      "red_before_first_detected_write": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 41,
+        "yes": 3
+      },
+      "same_command_red_then_green_across_write": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 106,
+        "yes": 0
+      },
+      "submitted_test_path": {
+        "failed_when_yes": 0,
+        "unknown_or_inapplicable": 0,
+        "yes": 0
+      }
+    }
+  },
+  "verified": {
+    "grader_auc": null,
+    "n": 34,
+    "paired_commands": 0,
+    "patch_visible_before_exit": 34,
+    "tool_results": 619
+  },
+  "within_task": {
+    "failed_scored_higher": 17,
+    "failed_scored_lower": 9,
+    "only_failure_invoked": 6,
+    "only_pass_invoked": 1,
+    "pairs": 55,
+    "tasks": 17
+  }
+}

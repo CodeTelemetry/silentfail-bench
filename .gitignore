@@ -2,6 +2,7 @@
 __pycache__/
 inputs/
 *.jsonl
+!grades.jsonl
 computed.json
 supplemented.json
 .ruff_cache/

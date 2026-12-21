@@ -6,6 +6,10 @@ This is CodeTelemetry's independent statistical reproduction of Joseph Morante's
 
 **On Verified, adding disagreement changed failure detection AUROC by −0.076** (95% repository bootstrap interval −0.157 to +0.077). This reproduces the paper's primary Verified estimate. The interval includes both zero and the paper's +0.05 threshold for a useful gain. The public inputs support only a partial reproduction on Multilingual.
 
+## CodeTelemetry extension
+
+[Read the Grader backtest](BACKTEST.md) or [inspect the 13 checks](grader.json). In a separate exploratory analysis of 436 DeepSeek attempts, low Grader scores predicted failure with AUROC **0.366**. The primary 111 selections lack paired command inputs. Run `python backtest.py` after the setup below to reproduce the analysis from exported grades.
+
 ## Run it
 
 Use Python 3.12 with an internet connection for the first run. No API keys, GPU or Docker required.
